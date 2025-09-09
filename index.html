@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Food Delivery App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0; padding: 0;
+      background: #f5f5f5;
+    }
+    header {
+      background: #ff6347;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 22px;
+    }
+    .container {
+      padding: 20px;
+    }
+    .food-item {
+      background: white;
+      margin: 10px 0;
+      padding: 15px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    button {
+      background: #ff6347;
+      border: none;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    #cart {
+      margin-top: 20px;
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <header>🍔 Food Delivery App</header>
+  <div class="container">
+    <div class="food-item">
+      <span>Pizza - $10</span>
+      <button onclick="addToCart('Pizza',10)">Add</button>
+    </div>
+    <div class="food-item">
+      <span>Burger - $6</span>
+      <button onclick="addToCart('Burger',6)">Add</button>
+    </div>
+    <div class="food-item">
+      <span>Pasta - $8</span>
+      <button onclick="addToCart('Pasta',8)">Add</button>
+    </div>
+
+    <div id="cart">
+      <h3>🛒 Cart</h3>
+      <ul id="cart-items"></ul>
+      <p><b>Total: $<span id="total">0</span></b></p>
+    </div>
+  </div>
+
+  <script>
+    let total = 0;
+    function addToCart(item, price) {
+      const cartItems = document.getElementById("cart-items");
+      const li = document.createElement("li");
+      li.textContent = item + " - $" + price;
+      cartItems.appendChild(li);
+
+      total += price;
+      document.getElementById("total").textContent = total;
+    }
+  </script>
+</body>
+</html>
